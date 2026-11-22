@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ڈیڈ رائٹر | Deed Writer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6efdd;
+  --paper-dark:#efe4c8;
+  --maroon:#7a1f2b;
+  --maroon-dark:#5c1520;
+  --maroon-deep:#4a1019;
+  --gold:#b8862f;
+  --gold-light:#d9ac53;
+  --ink:#2a201a;
+  --ink-soft:#5a4c40;
+  --line:#d8c9a3;
+  --green:#2f5d3a;
+  --danger:#a13328;
+  --shadow: 0 10px 30px rgba(74,16,25,.12);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background: radial-gradient(circle at 15% 0%, #fbf6e8 0%, var(--paper) 45%, var(--paper-dark) 100%);
+  color:var(--ink);
+  font-family:'Inter', 'Noto Naskh Arabic', sans-serif;
+  min-height:100vh;
+  background-attachment:fixed;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 80px;}
+
+/* ---------- header ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin-bottom:26px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.seal{
+  width:52px;height:52px;border-radius:50%;
+  background: conic-gradient(from 220deg, var(--gold-light), var(--gold) 30%, var(--maroon) 65%, var(--gold) 100%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow: inset 0 0 0 3px var(--paper), 0 3px 8px rgba(74,16,25,.25);
+  flex-shrink:0;
+}
+.seal span{
+  font-family:'Noto Nastaliq Urdu',serif;color:#fff;font-size:20px;font-weight:700;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+.brand-text h1{
+  font-family:'Noto Nastaliq Urdu',serif;font-size:26px;margin:0;color:var(--maroon-deep);line-height:1.3;
+}
+.brand-text p{margin:0;font-size:12px;color:var(--ink-soft);letter-spacing:.04em;}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{
+  border:1px solid var(--line);background:#fffdf6;color:var(--ink);
+  padding:10px 16px;border-radius:10px;font-size:14px;cursor:pointer;
+  font-family:inherit;display:flex;align-items:center;gap:7px;transition:.15s;
+}
+.btn:hover{border-color:var(--gold);background:#fff;}
+.btn.primary{background:var(--maroon);border-color:var(--maroon);color:#fff;}
+.btn.primary:hover{background:var(--maroon-dark);}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--maroon-deep);}
+.btn.small{padding:7px 12px;font-size:13px;}
+.btn.danger{color:var(--danger);border-color:#e8c9c4;}
+.btn.danger:hover{background:#fdeeec;}
+.icon{width:16px;height:16px;flex-shrink:0;}
+
+/* ---------- search ---------- */
+.searchbar{
+  display:flex;align-items:center;gap:10px;background:#fffdf6;border:1px solid var(--line);
+  border-radius:12px;padding:10px 16px;margin-bottom:24px;
+}
+.searchbar input{
+  border:none;outline:none;background:transparent;flex:1;font-size:15px;color:var(--ink);
+  font-family:'Noto Naskh Arabic', inherit;
+}
+.searchbar svg{flex-shrink:0;color:var(--ink-soft);}
+
+/* ---------- category / grid ---------- */
+.category{margin-bottom:8px;}
+.category h2{
+  font-size:14px;color:var(--maroon-deep);letter-spacing:.05em;
+  margin:26px 2px 12px;padding-bottom:8px;border-bottom:1px dashed var(--line);
+  display:flex;align-items:center;gap:8px;font-weight:600;
+  font-family:'Noto Nastaliq Urdu',serif;font-size:19px;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.card{
+  background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:18px 16px;
+  cursor:pointer;position:relative;overflow:hidden;transition:.18s;
+  display:flex;flex-direction:column;gap:8px;min-height:118px;
+}
+.card::before{
+  content:"";position:absolute;top:0;right:0;width:60px;height:60px;
+  background:radial-gradient(circle at top right, rgba(184,134,47,.16), transparent 70%);
+}
+.card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow);}
+.card.disabled{opacity:.55;cursor:not-allowed;}
+.card.disabled:hover{transform:none;box-shadow:none;border-color:var(--line);}
+.card-icon{
+  width:34px;height:34px;border-radius:9px;background:var(--maroon);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
+}
+.card h3{
+  margin:0;font-family:'Noto Nastaliq Urdu',serif;font-size:19px;color:var(--maroon-deep);
+  line-height:1.4;
+}
+.card p{margin:0;font-size:12px;color:var(--ink-soft);}
+.badge-soon{
+  position:absolute;top:12px;left:12px;background:var(--gold);color:#fff;font-size:10px;
+  padding:3px 8px;border-radius:20px;font-weight:600;
+}
+
+/* ---------- form view ---------- */
+.panel{
+  background:#fffdf6;border:1px solid var(--line);border-radius:16px;padding:26px 24px;
+  box-shadow:var(--shadow);
+}
+.panel-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.panel-head h2{
+  font-family:'Noto Nastaliq Urdu',serif;font-size:24px;margin:0;color:var(--maroon-deep);
+}
+.panel-sub{color:var(--ink-soft);font-size:13px;margin:0 0 22px;}
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;color:var(--maroon);cursor:pointer;
+  font-size:14px;margin-bottom:16px;background:none;border:none;font-family:inherit;padding:0;
+}
+.back-link:hover{text-decoration:underline;}
+
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1 / -1;}
+.field label{font-size:13px;color:var(--ink-soft);font-weight:600;}
+.field label .opt{font-weight:400;color:#9a8f7d;}
+.field input,.field textarea,.field select{
+  border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:15px;
+  background:#fffef9;color:var(--ink);font-family:'Noto Naskh Arabic', inherit;outline:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);}
+.field textarea{min-height:70px;resize:vertical;}
+.section-title{
+  grid-column:1/-1;font-family:'Noto Nastaliq Urdu',serif;font-size:17px;color:var(--maroon);
+  margin:8px 0 -4px;padding-top:14px;border-top:1px dashed var(--line);
+}
+.section-title:first-child{border-top:none;padding-top:0;margin-top:0;}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:26px;}
+
+/* ---------- generated deed / paper ---------- */
+.paper-wrap{
+  background:#fffdf6;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);
+  overflow:hidden;
+}
+.paper-toolbar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:14px 20px;background:var(--paper-dark);border-bottom:1px solid var(--line);
+}
+.paper-toolbar .left{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft);}
+.paper{
+  padding:28px 46px;position:relative;background:
+    repeating-linear-gradient(transparent, transparent 34px, rgba(122,31,43,.035) 35px);
+}
+.paper::before{
+  content:"";position:absolute;inset:14px;border:2px solid var(--gold);border-radius:6px;
+  pointer-events:none;opacity:.55;
+}
+.paper-stamp{
+  position:absolute;top:34px;left:44px;width:74px;height:74px;border-radius:50%;
+  border:2.5px solid var(--maroon); opacity:.35;
+  display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);
+}
+.paper-stamp span{font-family:'Noto Nastaliq Urdu',serif;color:var(--maroon);font-size:11px;text-align:center;line-height:1.2;}
+.deed-title{
+  text-align:center;font-family:'Noto Nastaliq Urdu',serif;font-size:28px;color:var(--maroon-deep);
+  margin:0 0 12px;
+}
+.deed-title.ltr{font-family:'Cormorant Garamond',serif;letter-spacing:.04em;text-transform:uppercase;font-size:24px;}
+.deed-body{
+  font-family:'Noto Nastaliq Urdu',serif;font-size:20px;line-height:1.85;color:var(--ink);
+  direction:rtl;text-align:justify;text-align-last:right;text-indent:0;
+  white-space:normal;overflow-wrap:break-word;
+}
+.deed-body.ltr{
+  font-family:'Cormorant Garamond',serif;direction:ltr;text-align:left;font-size:19px;line-height:1.55;
+}
+.deed-note{
+  margin-top:24px;padding-top:16px;border-top:1px dashed var(--line);
+  font-family:'Noto Naskh Arabic', inherit;font-size:15px;color:var(--ink-soft);
+}
+.deed-meta{
+  text-align:center;margin-top:30px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:11px;color:#a8977a;letter-spacing:.05em;
+}
+
+/* ---------- save modal ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(42,32,26,.45);display:flex;align-items:center;
+  justify-content:center;padding:20px;z-index:50;
+}
+.modal{
+  background:#fffdf6;border-radius:16px;padding:26px 24px;width:100%;max-width:420px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);border:1px solid var(--line);
+}
+.modal h3{font-family:'Noto Nastaliq Urdu',serif;color:var(--maroon-deep);margin:0 0 14px;font-size:20px;}
+.modal .field{margin-bottom:16px;}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;}
+
+/* ---------- saved list ---------- */
+.saved-item{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;
+}
+.saved-item .info{display:flex;align-items:center;gap:12px;min-width:0;}
+.saved-item .dot{
+  width:36px;height:36px;border-radius:9px;background:var(--maroon);color:#fff;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+.saved-item h4{margin:0 0 3px;font-family:'Noto Nastaliq Urdu',serif;font-size:18px;color:var(--maroon-deep);}
+.saved-item p{margin:0;font-size:12px;color:var(--ink-soft);}
+.saved-item .acts{display:flex;gap:8px;flex-shrink:0;}
+.empty-state{
+  text-align:center;padding:60px 20px;color:var(--ink-soft);
+}
+.empty-state .seal{margin:0 auto 16px;opacity:.5;}
+.empty-state h3{font-family:'Noto Nastaliq Urdu',serif;color:var(--maroon-deep);font-size:20px;margin:0 0 6px;}
+
+.hidden{display:none !important;}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--maroon-deep);
+  color:#fff;padding:12px 22px;border-radius:30px;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);
+  z-index:100;opacity:0;pointer-events:none;transition:.25s;display:flex;align-items:center;gap:8px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+
+@media print{
+  @page{margin:10mm;}
+  body *{visibility:hidden;}
+  #printArea, #printArea *{visibility:visible;}
+  #printArea{position:absolute;top:0;left:0;width:100%;margin:0;border:0;box-shadow:none;}
+  .paper{padding:18px 28px;}
+  .paper::before{border-color:#7a1f2b;inset:8px;}
+  .deed-title{margin-bottom:8px;}
+  .deed-body{line-height:1.75;direction:rtl;text-align:justify;text-align-last:right;text-indent:0;white-space:normal;}
+  .deed-body.ltr{line-height:1.45;text-align:left;direction:ltr;}
+}
+@media (max-width:640px){
+  .field-grid{grid-template-columns:1fr;}
+  .paper{padding:30px 22px;}
+  .deed-body{font-size:18px;line-height:1.75;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand" onclick="goHome()">
+      <div class="seal"><span>ڈ</span></div>
+      <div class="brand-text">
+        <h1>ڈیڈ رائٹر</h1>
+        <p>Deed Writer &mdash; اسٹامپ پیپر ڈرافٹنگ سسٹم</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="goHome()">🏠 نیا اسٹامپ</button>
+      <button class="btn primary" onclick="goSaved()">📁 محفوظ شدہ دستاویزات</button>
+    </div>
+  </div>
+
+  <!-- ============ HOME VIEW ============ -->
+  <div id="view-home">
+    <div class="searchbar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="homeSearch" placeholder="اسٹامپ کی قسم تلاش کریں... (مثلاً گاڑی، پلاٹ، طلاق)" oninput="renderHome()">
+    </div>
+    <div id="categoryContainer"></div>
+  </div>
+
+  <!-- ============ FORM VIEW ============ -->
+  <div id="view-form" class="hidden">
+    <button class="back-link" onclick="goHome()">→ واپس اسٹامپ لسٹ کی طرف</button>
+    <div class="panel">
+      <div class="panel-head">
+        <div class="card-icon" id="formIcon"></div>
+        <h2 id="formTitle"></h2>
+      </div>
+      <p class="panel-sub" id="formSub"></p>
+      <form id="deedForm" onsubmit="return false;">
+        <div class="field-grid" id="fieldGrid"></div>
+        <div class="form-actions">
+          <button type="button" class="btn" onclick="goHome()">منسوخ</button>
+          <button type="button" class="btn" onclick="copyFormDetails()">📋 تفصیلات کاپی کریں</button>
+          <button type="button" class="btn primary" onclick="generateDeed()">📜 دستاویز تیار کریں</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ RESULT VIEW ============ -->
+  <div id="view-result" class="hidden">
+    <button class="back-link" onclick="backToForm()">→ فارم میں ترمیم کریں</button>
+    <div class="paper-wrap" id="printArea">
+      <div class="paper-toolbar">
+        <div class="left">✅ دستاویز تیار ہے &mdash; محفوظ کرنے کے لیے نام دیں</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn small" onclick="copyDeed()">📋 کاپی</button>
+          <button class="btn small" onclick="printDeed()">🖨️ پرنٹ</button>
+          <button class="btn small primary" onclick="openSaveModal()">💾 محفوظ کریں</button>
+        </div>
+      </div>
+      <div class="paper">
+        <div class="paper-stamp"><span>اسٹامپ<br>پیپر</span></div>
+        <h2 class="deed-title" id="resultTitle"></h2>
+        <div class="deed-body" id="resultBody"></div>
+        <div class="deed-note hidden" id="resultNoteWrap"><strong id="noteLabel">اضافی نوٹ: </strong><span id="resultNote"></span></div>
+        <div class="deed-meta" id="resultMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SAVED VIEW ============ -->
+  <div id="view-saved" class="hidden">
+    <div class="searchbar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="savedSearch" placeholder="نام، قسم یا تاریخ سے تلاش کریں..." oninput="renderSaved()">
+    </div>
+    <div id="savedContainer"></div>
+  </div>
+
+</div>
+
+<!-- Save name modal -->
+<div class="overlay hidden" id="saveModal">
+  <div class="modal">
+    <h3>دستاویز کو نام دیں</h3>
+    <div class="field">
+      <label>محفوظ کرنے کا نام</label>
+      <input id="saveNameInput" placeholder="مثلاً: احمد خان موٹرسائیکل بیع - اگست ۲۰۲۶">
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeSaveModal()">منسوخ</button>
+      <button class="btn primary" onclick="confirmSave()">محفوظ کریں</button>
+    </div>
+  </div>
+</div>
+
+<!-- Saved deed view modal -->
+<div class="overlay hidden" id="viewModal">
+  <div class="modal" style="max-width:700px;max-height:85vh;overflow:auto;">
+    <h3 id="viewModalTitle"></h3>
+    <div id="viewModalBody" style="font-family:'Noto Naskh Arabic',inherit;font-size:16px;line-height:2.1;white-space:pre-wrap;background:#fffef9;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px;"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeViewModal()">بند کریں</button>
+      <button class="btn" onclick="copyViewText()">📋 کاپی کریں</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DEED WRITER — data-driven deed template engine
+   ============================================================ */
+
+const DOTS = n => '۔'.repeat(n);
+const UND  = n => '_'.repeat(n);
+function bU(v,len=8){ v=(v||'').toString().trim(); return v ? v : DOTS(len); }
+function bE(v,len=10){ v=(v||'').toString().trim(); return v ? v : UND(len); }
+
+const CATEGORIES = [
+  {id:'vehicle', label:'گاڑی کی دستاویزات'},
+  {id:'property', label:'جائیداد و پلاٹ کی دستاویزات'},
+  {id:'family', label:'خاندانی دستاویزات'},
+  {id:'affidavit', label:'حلف نامے'},
+  {id:'legal', label:'عدالتی و قانونی دستاویزات'},
+];
+
+/* ---------------- DEED TYPE DEFINITIONS ---------------- */
+const DEED_TYPES = [
+{
+  id:'car_sale_balance', cat:'vehicle', lang:'ur', icon:'🏍️',
+  title:'گاڑی بیع اقرار نامہ (قسط/بقایا پر)',
+  sub:'موٹر سائیکل، کار یا کوئی بھی گاڑی بذریعہ اقساط فروخت کرنے کے لیے',
+  fields:[
+    {sec:'بائع (فروخت کنندہ) کی معلومات'},
+    {id:'seller_name', label:'بائع کا نام'},
+    {id:'seller_father', label:'ولدیت'},
+    {id:'seller_address', label:'مکمل پتہ', full:true},
+    {sec:'گاڑی کی تفصیلات'},
+    {id:'vehicle_type', label:'گاڑی کی قسم/کمپنی'},
+    {id:'model', label:'ماڈل'},
+    {id:'reg_no', label:'رجسٹریشن نمبر'},
+    {id:'engine_no', label:'انجن نمبر'},
+    {id:'chassis_no', label:'چیسس نمبر'},
+    {id:'color', label:'رنگ'},
+    {sec:'مشتری (خریدار) کی معلومات'},
+    {id:'buyer1_name', label:'مشتری نمبر ۱ کا نام'},
+    {id:'buyer1_father', label:'ولدیت'},
+    {id:'buyer1_address', label:'مکمل پتہ', full:true},
+    {id:'buyer2_name', label:'مشتری نمبر ۲ کا نام', opt:true},
+    {id:'buyer2_father', label:'ولدیت', opt:true},
+    {id:'buyer2_address', label:'مکمل پتہ', opt:true, full:true},
+    {sec:'قیمت اور ادائیگی کی تفصیل'},
+    {id:'total_price', label:'کل قیمت (بعوض)'},
+    {id:'half_price', label:'نصف قیمت (الفاظ میں)', opt:true},
+    {id:'cash_received', label:'نقد وصول شدہ رقم'},
+    {id:'balance1_days', label:'باقی رقم کتنے دن میں دینی ہے'},
+    {id:'balance2_amount', label:'مزید بقایا رقم', opt:true},
+    {id:'balance2_date', label:'مزید بقایا ادائیگی کی تاریخ', opt:true, type:'date'},
+    {sec:'دیگر تفصیلات'},
+    {id:'smart_card_count', label:'حوالہ کیے گئے اسمارٹ کارڈ کی تعداد', placeholder:'تین عدد'},
+    {id:'file_days', label:'مکمل فائل کتنے دن میں دی جائے گی', placeholder:'چار دن'},
+    {id:'witness1', label:'گواہ نمبر ۱', opt:true},
+    {id:'witness2', label:'گواہ نمبر ۲', opt:true},
+  ],
+  generate(v){
+    let buyer2 = '';
+    if((v.buyer2_name||'').trim()){
+      buyer2 = `اورمسمی${bU(v.buyer2_name)}ولد${bU(v.buyer2_father)}ساکن${bU(v.buyer2_address,20)}\n\n`;
+    }
+    let balance2 = '';
+    if((v.balance2_amount||'').trim()){
+      balance2 = `جبکہ مذید بقایا ${bU(v.balance2_amount)} مورخہ ${bU(v.balance2_date,6)} تک دینے کا پابند ہوگا۔`;
+    }
+    return `منکہ ${bU(v.seller_name)} ولد ${bU(v.seller_father)} ساکن ${bU(v.seller_address,20)}
+
+بحالت ہوش و ہواس بلا جبر و اکراہ و عقل ثبات اقرار کر کے لکھ دیتا ہے۔کہ وہ ایک عدد گاڑی ${bU(v.vehicle_type)}
+
+ماڈل ${bU(v.model,6)} رجسٹریشن نمبر ${bU(v.reg_no)} انجن نمبر ${bU(v.engine_no)}
+
+چیسس نمبر ${bU(v.chassis_no)} رنگ ${bU(v.color,6)} کا مقبوضہ و زرخرید مالک ہے۔یہ مذکورہ گاڑی ہر قسم کے بار مواخذہ سرکاری و غیر سرکاری واجبات سے پاک صاف اور محفوظ ہے۔یہ کہ ماقر نے اب مذکورہ گاڑی مسمی ${bU(v.buyer1_name)} ولد ${bU(v.buyer1_father)} ساکن ${bU(v.buyer1_address,20)}
+
+${buyer2}کو بعوض ${bU(v.total_price)} ${v.half_price?('نصف اس کے '+bU(v.half_price)+'\n\nبنتے ہیں '):''}۔فروخت کیا۔بائع نے ازاں مشتری مذکورہ رقم میں مبلغ ${bU(v.cash_received)} روپےنقد روبروئے گواہان وصول کئے جبکہ مشتری بقایا رقم میں مبلغ ${bU(v.balance2_amount || v.cash_received,8)} روپے امروز سے ${bU(v.balance1_days,4)}
+
+کے اندر دینے کا پابند ہوگا۔${balance2}قبضہ گاڑی مذکورہ حوالہ مشتری کیا گیا۔نقص ملکیت کا ذمہ بائع کا ہوگا۔امروز سے گاڑی مذکورہ کے ساتھ بائع یا اس کے وارثان وغیرہ کا کوئی تعلق نہ رہا۔یہ کہ ${v.smart_card_count||'تین عدد'} سمارٹ کارڈ حوالہ مشتری کئے گئے۔مکمل فائل امروز سے ${v.file_days||'چار دن'} کے اندر دینے کا پابند ہوگا۔بائع بحق مشتری بائیو میٹرک کا پابند ہوگا۔
+
+${witnessLine(v)}
+العبد							العبد`;
+  }
+},
+{
+  id:'car_sale_full', cat:'vehicle', lang:'ur', icon:'🚗',
+  title:'گاڑی بیع اقرار نامہ (مکمل ادائیگی)',
+  sub:'گاڑی مکمل رقم کی ایک ساتھ ادائیگی پر فروخت کرنے کے لیے',
+  fields:[
+    {sec:'بائع (فروخت کنندہ) کی معلومات'},
+    {id:'seller_name', label:'بائع کا نام'},
+    {id:'seller_father', label:'ولدیت'},
+    {id:'seller_address', label:'مکمل پتہ', full:true},
+    {sec:'گاڑی کی تفصیلات'},
+    {id:'vehicle_type', label:'گاڑی کی قسم/کمپنی'},
+    {id:'model', label:'ماڈل'},
+    {id:'reg_no', label:'رجسٹریشن نمبر'},
+    {id:'engine_no', label:'انجن نمبر'},
+    {id:'chassis_no', label:'چیسس نمبر'},
+    {id:'color', label:'رنگ'},
+    {sec:'مشتری (خریدار) کی معلومات'},
+    {id:'buyer_name', label:'مشتری کا نام'},
+    {id:'buyer_father', label:'ولدیت'},
+    {id:'buyer_address', label:'مکمل پتہ', full:true},
+    {sec:'قیمت اور دستاویزات'},
+    {id:'total_price', label:'کل قیمت (بعوض)'},
+    {id:'half_price', label:'نصف قیمت (الفاظ میں)', opt:true},
+    {id:'file_pages', label:'فائل کے صفحات کی تعداد', placeholder:'19'},
+    {id:'smart_card_count', label:'اسمارٹ کارڈ کی تعداد', placeholder:'چار عدد'},
+    {id:'number_plate_count', label:'نمبر پلیٹ کی تعداد', placeholder:'دو عدد'},
+    {id:'old_copy_count', label:'پرانی کاپی کی تعداد', placeholder:'ایک عدد'},
+    {id:'remaining_smart_card', label:'بقایا اسمارٹ کارڈ', placeholder:'ایک عدد', opt:true},
+    {id:'witness1', label:'گواہ نمبر ۱', opt:true},
+    {id:'witness2', label:'گواہ نمبر ۲', opt:true},
+  ],
+  generate(v){
+    return `منکہ ${bU(v.seller_name)} ولد ${bU(v.seller_father)} ساکن ${bU(v.seller_address,20)}
+
+بحالت ہوش و ہواس بلا جبر و اکراہ و عقل ثبات اقرار کر کے لکھ دیتا ہے۔کہ وہ ایک عدد گاڑی ${bU(v.vehicle_type)}
+
+ماڈل ${bU(v.model,6)} رجسٹریشن نمبر ${bU(v.reg_no)} انجن نمبر ${bU(v.engine_no)}
+
+چیسس نمبر ${bU(v.chassis_no)} رنگ ${bU(v.color,6)} کا مقبوضہ و زرخرید مالک ہے۔یہ مذکورہ گاڑی ہر قسم کے بار مواخذہ سرکاری و غیر سرکاری واجبات سے پاک صاف اور محفوظ ہے۔یہ کہ ماقر نے اب مذکورہ گاڑی مسمی ${bU(v.buyer_name)} ولد ${bU(v.buyer_father)} ساکن ${bU(v.buyer_address,20)}
+
+کو بعوض ${bU(v.total_price)} ${v.half_price?('نصف اس کے '+bU(v.half_price)):''}
+
+بنتے ہیں ۔فروخت کیا۔بائع نے ازاں مشتری مذکورہ رقم کلہم روبروئے گواہان وصول کئے۔بقایا نہ رہا۔قبضہ گاڑی حوالہ مشتری کیا گیا۔نقص ملکیت کا ذمہ بائع کا ہوگا۔امروز سے گاڑی مذکورہ کے ساتھ بائع یا اس کےوارثان کا کوئی تعلق نہ رہا۔فائل ${v.file_pages||'۔۔۔۔'} صفحات،${v.smart_card_count||'۔۔۔۔'} سمارٹ کارڈ،${v.number_plate_count||'۔۔۔۔'} نمبر پلیٹ ،${v.old_copy_count||'۔۔۔۔'} پرانا کاپی حوالہ مشتری کئے گئے۔${v.remaining_smart_card?(v.remaining_smart_card+' سمارٹ کارڈ بقایا ہے۔'):''}بائع بحق مشتری بائیومیٹرک کا پابند ہوگا۔اقرار نامہ لکھ کر پڑھ کر سنایا درست تسلم کیا۔
+
+${witnessLine(v)}
+……………………………العبد								……………………………..العبد`;
+  }
+},
+{
+  id:'vehicle_transfer_affidavit', cat:'vehicle', lang:'en', icon:'🛵',
+  title:'Vehicle Ownership Transfer Affidavit',
+  sub:'گاڑی اپنے نام منتقل کروانے کے حلف نامے کے لیے',
+  fields:[
+    {sec:'Applicant Information'},
+    {id:'name', label:'Full Name'},
+    {id:'father_name', label:"Father's Name"},
+    {id:'address', label:'Resident Address', full:true},
+    {id:'cnic', label:'CNIC No.'},
+    {sec:'Vehicle Details'},
+    {id:'vehicle_type', label:'Vehicle Make/Type'},
+    {id:'reg_no', label:'Registration No.'},
+    {id:'model', label:'Model'},
+    {id:'engine_no', label:'Engine No./Power'},
+    {id:'chassis_no', label:'Chassis No.'},
+  ],
+  generate(v){
+    return `I ${bE(v.name)} S/o ${bE(v.father_name)} Resident of ${bE(v.address,16)}, holding CNIC No ${bE(v.cnic,13)} do hereby solemnly declare as under:
+
+I further declare that I am the rightful and legal possessor of the ${bE(v.vehicle_type)} Registration No, ${bE(v.reg_no)} Model ${bE(v.model,6)} Engine ${bE(v.engine_no)}, Chassis No. ${bE(v.chassis_no)}.
+
+That I want to Transfer the above mentioned Vehicle on my name.
+
+I further declare that I have paid all consideration against his vehicle to the previous owner.
+
+I further declare that the vehicle in not involved and/or required in any criminal case or un-lawful activity.
+
+I further declare that in case of any miss statement, fake or forgery of document (Registration Smart Card, Bio Metric, Receipt, Return File, CNIC copy) I shall be responsible for any Civil and criminal action by the office of the Motor Registering Authority.
+
+I further declare that I will not have any Civil or Criminal liability against the office of Motor Registering Authority or the Excise, Taxation and Narcotics Control Department for anything or matter whatsoever in relation to the Motor vehicle transaction.
+
+Name of Applicant: ${bE(v.name)}
+
+Signature_______________			Thumb Impression_____________`;
+  }
+},
+{
+  id:'plot_town', cat:'property', lang:'ur', icon:'🏘️',
+  title:'پلاٹ بیع اقرار نامہ (فی مرلہ - مکمل ادائیگی)',
+  sub:'ٹاؤن/سوسائٹی کے پلاٹ کی مکمل ادائیگی پر فروخت کے لیے',
+  fields:[
+    {sec:'بائع کی معلومات'},
+    {id:'seller_name', label:'بائع کا نام'},
+    {id:'seller_father', label:'ولدیت'},
+    {id:'seller_address', label:'مکمل پتہ', full:true},
+    {sec:'پلاٹ کی تفصیلات'},
+    {id:'property_desc', label:'جائیداد کی قسم', placeholder:'پلاٹ / مکان'},
+    {id:'area', label:'رقبہ'},
+    {id:'location', label:'واقع (مقام)'},
+    {id:'mouza', label:'موضع'},
+    {id:'plot_no', label:'پلاٹ نمبر'},
+    {id:'phase', label:'فیز'},
+    {id:'block', label:'بلاک'},
+    {id:'khata_no', label:'کھاتہ نمبر'},
+    {id:'khasra_no', label:'خسرہ نمبر'},
+    {sec:'مشتری کی معلومات'},
+    {id:'buyer_name', label:'مشتری کا نام'},
+    {id:'buyer_father', label:'ولدیت'},
+    {id:'buyer_address', label:'مکمل پتہ', full:true},
+    {sec:'قیمت'},
+    {id:'price_per_marla', label:'فی مرلہ قیمت'},
+    {id:'total_price', label:'کل رقم (زرثمن)'},
+    {id:'half_price', label:'نصف رقم', opt:true},
+    {id:'witness1', label:'گواہ نمبر ۱', opt:true},
+    {id:'witness2', label:'گواہ نمبر ۲', opt:true},
+  ],
+  generate(v){
+    return `منکہ ${bU(v.seller_name)} ولد ${bU(v.seller_father)} ساکن ${bU(v.seller_address,20)}
+
+بحالت ہوش و ہواس بلا جبر و اکراہ و عقل ثبات اقرار کر کے لکھ دیتا ہے۔کہ وہ ${bU(v.property_desc,6)} بہ رقبہ ${bU(v.area)}
+
+واقع ${bU(v.location)} موضع ${bU(v.mouza)} پلاٹ نمبر ${bU(v.plot_no)} فیز ${bU(v.phase,4)} بلاک ${bU(v.block,4)}
+
+زیر کھاتہ نمبرات ${bU(v.khata_no)} خسرہ نمبر ${bU(v.khasra_no)}
+
+کامقبوضہ و زرخرید مالک ہے۔یہ کہ مذکورہ ${bU(v.property_desc,6)} ہر قسم کے بارمواخذہ سرکاری و غیر سرکاری واجبات سے پاک صاف اور محفوظ ہے۔یہ کہ ماقر نے اب مذکورہ ${bU(v.property_desc,6)} مسمی ${bU(v.buyer_name)} ولد ${bU(v.buyer_father)}
+
+ساکن ${bU(v.buyer_address,20)} کو بعوض فی مرلہ قیمت مبلغ ${bU(v.price_per_marla)} ${bU(v.total_price)} کلہم زرثمن
+
+${v.half_price?('نصف اس کا '+bU(v.half_price)+' '):''}بنتے ہیں فروخت کیا۔یہ کہ بائع نے ازان مشتری مذکورہ رقم
+
+کلہم روبروئے گواہان وصول کئے۔بقایا نہ رہا۔قبضہ حوالہ مشتری کیا گیا۔نکاسی آب راستہ و جملہ مالکانہ حقوق بحق مشتری محفوظ ہے۔نقص ملکیت کا ذمہ بائع کا ہوگا۔بائع بحق مشتری انتقال کا پابند ہوگا۔اقرار نامہ لکھ کر پڑھ کر سنایا ۔درست تسلیم کیا۔
+
+${witnessLine(v)}
+العبد								العبد`;
+  }
+},
+{
+  id:'plot_sale_balance', cat:'property', lang:'ur', icon:'📐',
+  title:'زمین بیع اقرار نامہ حدود کے ساتھ (بقایا/قسط پر)',
+  sub:'چار حدود والی زمین/کھیت کی بقایا رقم پر فروخت کے لیے',
+  fields:[
+    {sec:'بائع کی معلومات'},
+    {id:'seller_name', label:'بائع کا نام'},
+    {id:'seller_father', label:'ولدیت'},
+    {id:'seller_address', label:'مکمل پتہ', full:true},
+    {sec:'زمین کی تفصیلات'},
+    {id:'property_desc', label:'جائیداد کی قسم', placeholder:'زمین / کھیت / پلاٹ'},
+    {id:'area', label:'رقبہ'},
+    {id:'location', label:'واقع (مقام)'},
+    {id:'mouza', label:'موضع'},
+    {id:'boundary_east', label:'حد شرقاً'},
+    {id:'boundary_west', label:'حد غرباً'},
+    {id:'boundary_north', label:'حد شمالاً'},
+    {id:'boundary_south', label:'حد جنوباً'},
+    {id:'khata_no', label:'کھاتہ نمبر'},
+    {id:'khasra_no', label:'خسرہ نمبر'},
+    {sec:'مشتری کی معلومات'},
+    {id:'buyer_name', label:'مشتری کا نام'},
+    {id:'buyer_father', label:'ولدیت'},
+    {id:'buyer_address', label:'مکمل پتہ', full:true},
+    {sec:'قیمت اور ادائیگی'},
+    {id:'price_per_marla', label:'فی مرلہ قیمت'},
+    {id:'total_price', label:'کل رقم'},
+    {id:'half_price', label:'نصف رقم', opt:true},
+    {id:'cash_received', label:'نقد وصول شدہ رقم'},
+    {id:'balance_amount', label:'بقایا رقم'},
+    {id:'balance_date', label:'بقایا ادائیگی کی تاریخ', type:'date'},
+    {id:'witness1', label:'گواہ نمبر ۱', opt:true},
+    {id:'witness2', label:'گواہ نمبر ۲', opt:true},
+  ],
+  generate(v){
+    return `منکہ ${bU(v.seller_name)} ولد ${bU(v.seller_father)} ساکن ${bU(v.seller_address,20)}
+
+بحالت ہوش و ہواس بلا جبر و اکراہ و عقل ثبات اقرار کر کے لکھ دیتا ہے۔کہ وہ ${bU(v.property_desc,6)} بہ رقبہ ${bU(v.area)}
+
+واقع ${bU(v.location)} موضع ${bU(v.mouza)} بحدودات شرقاً ${bU(v.boundary_east,6)} غرباً ${bU(v.boundary_west,6)}
+
+شمالاً ${bU(v.boundary_north,6)} جنوباً ${bU(v.boundary_south,6)} زیرکھاتہ نمبر ${bU(v.khata_no)} خسرہ نمبر ${bU(v.khasra_no)}
+
+کا مقبوضہ و زرخرید مالک ہے۔یہ کہ مذکورہ ${bU(v.property_desc,6)} ہر قسم کے بارمواخذہ سرکاری و غیر سرکاری واجبات سے پاک صاف اور محفوظ ہے۔یہ کہ ماقر نے اب مذکورہ ${bU(v.property_desc,6)} مسمی ${bU(v.buyer_name)} ولد ${bU(v.buyer_father)}
+
+ساکن ${bU(v.buyer_address,20)} کو بعوض فی مرلہ قیمت ${bU(v.price_per_marla)} مبلغ ${bU(v.total_price)} روپے کلہم زرثمن ${v.half_price?('نصف '+bU(v.half_price)+' '):''}بنتے ہیں فروخت کیا۔یہ کہ بائع نے ازان مشتری مذکورہ رقم میں مبلغ ${bU(v.cash_received)} روپے نقد روبروئے گواہان وصول کئے جبکہ مشتری بقایارقم ${bU(v.balance_amount)} مورخہ ${bU(v.balance_date,6)} تک دینےکا پابند ہوگا،۔نقص ملکیت کا ذمہ بائع کا ہوگا۔قبضہ حوالہ مشتری کیا گیا۔نکاسی آب،راستہ آمدورفت و جملہ مالکانہ حقوق بحق مشتری محفوظ ہے۔یہ کہ امروز سے ${bU(v.property_desc,6)} کے ساتھ بائع یا اس کے وارثان وغیرہ کا کوئی تعلق نہ رہا۔بقایا وصولی پر بائع بحق مشتری انتقال و رجسٹری کا پابند ہوگا۔ مذکورہ مدت تک بقایا نہ دینے کی صورت میں اقرار نامہ کینسل تصور ہوگا۔لکھ کر پڑھ کر سنایا درست تسلیم کیا۔
+
+${witnessLine(v)}
+العبد								العبد`;
+  }
+},
+{
+  id:'plot_sale_full', cat:'property', lang:'ur', icon:'🌾',
+  title:'زمین بیع اقرار نامہ حدود کے ساتھ (مکمل ادائیگی)',
+  sub:'چار حدود والی زمین/کھیت کی مکمل رقم پر فروخت کے لیے',
+  fields:[
+    {sec:'بائع کی معلومات'},
+    {id:'seller_name', label:'بائع کا نام'},
+    {id:'seller_father', label:'ولدیت'},
+    {id:'seller_address', label:'مکمل پتہ', full:true},
+    {sec:'زمین کی تفصیلات'},
+    {id:'property_desc', label:'جائیداد کی قسم', placeholder:'زمین / کھیت / پلاٹ'},
+    {id:'area', label:'رقبہ'},
+    {id:'location', label:'واقع (مقام)'},
+    {id:'mouza', label:'موضع'},
+    {id:'boundary_east', label:'حد شرقاً'},
+    {id:'boundary_west', label:'حد غرباً'},
+    {id:'boundary_north', label:'حد شمالاً'},
+    {id:'boundary_south', label:'حد جنوباً'},
+    {id:'khata_no', label:'کھاتہ نمبر'},
+    {id:'khasra_no', label:'خسرہ نمبر'},
+    {sec:'مشتری کی معلومات'},
+    {id:'buyer_name', label:'مشتری کا نام'},
+    {id:'buyer_father', label:'ولدیت'},
+    {id:'buyer_address', label:'مکمل پتہ', full:true},
+    {sec:'قیمت'},
+    {id:'price_per_marla', label:'فی مرلہ قیمت'},
+    {id:'total_price', label:'کل رقم'},
+    {id:'half_price', label:'نصف رقم', opt:true},
+    {id:'witness1', label:'گواہ نمبر ۱', opt:true},
+    {id:'witness2', label:'گواہ نمبر ۲', opt:true},
+  ],
+  generate(v){
+    return `منکہ ${bU(v.seller_name)} ولد ${bU(v.seller_father)} ساکن ${bU(v.seller_address,20)}
+
+بحالت ہوش و ہواس بلا جبر و اکراہ و عقل ثبات اقرار کر کے لکھ دیتا ہے۔کہ وہ ${bU(v.property_desc,6)} بہ رقبہ ${bU(v.area)}
+
+واقع ${bU(v.location)} موضع ${bU(v.mouza)} بحدودات شرقاً ${bU(v.boundary_east,6)} غرباً ${bU(v.boundary_west,6)}
+
+شمالاً ${bU(v.boundary_north,6)} جنوباً ${bU(v.boundary_south,6)} زیرکھاتہ نمبر ${bU(v.khata_no)} خسرہ نمبر ${bU(v.khasra_no)}
+
+کا مقبوضہ و زرخرید مالک ہے۔یہ کہ مذکورہ ${bU(v.property_desc,6)} ہر قسم کے بارمواخذہ سرکاری و غیر سرکاری واجبات سے پاک صاف اور محفوظ ہے۔یہ کہ ماقر نے اب مذکورہ ${bU(v.property_desc,6)} مسمی ${bU(v.buyer_name)} ولد ${bU(v.buyer_father)}
+
+ساکن ${bU(v.buyer_address,20)} کو بعوض فی مرلہ قیمت مبلغ ${bU(v.price_per_marla)} کلہم زرثمن ${v.half_price?('نصف اس کا '+bU(v.half_price)+' '):''}بنتے ہیں فروخت کیا۔یہ کہ بائع نے ازاں مشتری مذکورہ رقم کلہم روبروئے گواہان وصول کئے۔بقایا نہ رہا۔نقص ملکیت کا ذمہ بائع کا ہوگا۔قبضہ حوالہ مشتری کیا گیا۔نکاسی آب،راستہ آمدورفت و جملہ مالکانہ حقوق بحق مشتری محفوظ ہے۔یہ کہ امروز سے مذکورہ ${bU(v.property_desc,6)} کے ساتھ بائع یا اس کے وارثان وغیرہ کا کوئی تعلق نہ رہا۔بائع بحق مشتری انتقال و رجسٹری کا پابند ہوگا۔اقرار نامہ لکھ کر پڑھ کر سنایا ،درست تسلیم کیا۔اور فریقین نے بطور ثبوت اپنے انگھوٹے ثبت کئے۔
+
+${witnessLine(v)}
+العبد								العبد`;
+  }
+},
+{
+  id:'plot_transfer_greenhome', cat:'property', lang:'en', icon:'🏡',
+  title:'Company Plot Transfer Letter',
+  sub:'ہاؤسنگ سوسائٹی/کمپنی کے پلاٹ کو دوسرے کسٹمر کے نام منتقل کرنے کے لیے',
+  fields:[
+    {sec:'Society/Scheme Information'},
+    {id:'scheme_name', label:'Scheme/Society Name', placeholder:'Green Home Mardan Phase 1'},
+    {sec:'Current Customer (Seller) Information'},
+    {id:'seller_name', label:'Name'},
+    {id:'seller_father', label:"Father's Name"},
+    {id:'seller_cnic', label:'CNIC'},
+    {id:'seller_address', label:'Resident Address', full:true},
+    {id:'purchase_date', label:'Purchase Date', type:'date'},
+    {sec:'Plot Details'},
+    {id:'plot_no', label:'Plot No.'},
+    {id:'plot_size', label:'Size'},
+    {id:'plot_street', label:'Street'},
+    {id:'reg_no', label:'Reg. No.'},
+    {sec:'New Customer (Buyer) Information'},
+    {id:'buyer_name', label:'Name'},
+    {id:'buyer_relation', label:'S/D/W of', placeholder:'S/o'},
+    {id:'buyer_father', label:"Father's/Husband's Name"},
+    {id:'buyer_cnic', label:'CNIC'},
+    {id:'buyer_address', label:'Resident Address', full:true},
+    {sec:'Witnesses'},
+    {id:'witness1_name', label:'Witness 1 Name'},
+    {id:'witness1_cnic', label:'Witness 1 CNIC'},
+    {id:'witness2_name', label:'Witness 2 Name'},
+    {id:'witness2_cnic', label:'Witness 2 CNIC'},
+  ],
+  generate(v){
+    return `${(v.scheme_name||'').toUpperCase()} TRANSFER LETTER
+
+CUSTOMERS INFORMATION:
+
+It is hereby certified that Mr.${bE(v.seller_name)} S/o ${bE(v.seller_father)} having CNIC ${bE(v.seller_cnic,13)} and resident of ${bE(v.seller_address,16)}
+
+Has purchased a plot at ${bE(v.scheme_name,10)} dated ${bE(v.purchase_date,6)}.
+
+PLOT DETAILS:
+
+Plot no ${bE(v.plot_no)} size ${bE(v.plot_size)} street ${bE(v.plot_street)} Reg no ${bE(v.reg_no)}
+
+CUSTOMERS INFORMATION TO WHOM THE PLOT IS TRANSFERRED:
+
+Mr ${bE(v.buyer_name)} ${v.buyer_relation||'S/o'} ${bE(v.buyer_father)} having CNIC ${bE(v.buyer_cnic,13)} Resident of ${bE(v.buyer_address,16)}
+
+Has purchased plot from the customer with above details and want to transfer the above mention plot to his name.
+
+AFFIDAVIT: ${bE(v.seller_name)} S/D/W/O ${bE(v.seller_father)} hereby solemnly declare that I want to transfer my plot to the above mention customer with my own consent and will no claim against this plot in future after signing this legal document the new customer will pay the remaining installment to the company if there is any dues.
+
+Sign and Thumb: __________________________
+
+Witness no 1:							Witness 2:
+
+Name: ${bE(v.witness1_name)}						Name: ${bE(v.witness2_name)}
+
+CNIC: ${bE(v.witness1_cnic,13)}						CNIC: ${bE(v.witness2_cnic,13)}
+
+Sign and thumb: ______________					Sign and thumb: ______________
+
+OFFICE AUTHORITY:
+
+Name________________						Sign and stamp_________________`;
+  }
+},
+{
+  id:'karayanama', cat:'property', lang:'ur', icon:'🔑', soon:true,
+  title:'کرایہ نامہ (Rent Agreement)',
+  sub:'یہ فارمیٹ InPage فائل میں ہے، جلد شامل کیا جائے گا',
+  fields:[],
+  generate(){return '';}
+},
+{
+  id:'talaq_nama', cat:'family', lang:'ur', icon:'💔',
+  title:'طلاق نامہ',
+  sub:'میاں بیوی کی علیحدگی کی دستاویز کے لیے',
+  fields:[
+    {sec:'شوہر کی معلومات'},
+    {id:'husband_name', label:'شوہر کا نام'},
+    {id:'husband_father', label:'ولدیت'},
+    {id:'husband_address', label:'مکمل پتہ', full:true},
+    {sec:'بیوی کی معلومات'},
+    {id:'wife_name', label:'بیوی کا نام'},
+    {id:'wife_father', label:'ولدیت (والد کا نام)'},
+    {id:'wife_address', label:'مکمل پتہ', full:true},
+    {sec:'دیگر تفصیلات'},
+    {id:'mehr_amount', label:'حق مہر کی رقم'},
+    {id:'witness1', label:'گواہ نمبر ۱', opt:true},
+    {id:'witness2', label:'گواہ نمبر ۲', opt:true},
+  ],
+  generate(v){
+    return `منکہ ${bU(v.husband_name)} ولد ${bU(v.husband_father)} ساکن ${bU(v.husband_address,20)}
+
+بحالت ہوش و ہواس بلا جبر و اکراہ وعقل ثبات اقرار کے لکھ دیتاہے۔کہ اُس کی شادی/نکاح مسماۃ ${bU(v.wife_name)}
+
+ڈختر ${bU(v.wife_father)} ساکن ${bU(v.wife_address,20)} سےبمطابق شریعت محمدی ہواتھا۔جس سے اس کے بچے تولد نہ ہوئے۔یہ کہ گھریلوں ناچاقی کی وجہ سے رشتہ مذکورہ مذید نہیں چل سکتا۔یہ کہ اب روبروئے گواہاں مسماۃ مذکورہ کو تین طلاق"طلاق ثلاثہ "دے کر اپنے زوجیت سے علیٰحدہ کیا۔آج کی تاریخ سے مسماۃ مذکورہ مجھ پر بطور زوجہ منکوحہ ازروئے شرح شریف حرام ہوگئی ہے اور کسی قسم کا واسطہ نہیں رہا۔اب مسماۃ مذکورہ کو پورا اختیار ہے کہ بعد انقضائے عدت جس شخص سے نکاح کرے۔مجے کوئی عذر نہ ہوگا۔
+
+مسماۃ مذکور اقرار کرتی ہے۔کہ مہر ${bU(v.mehr_amount)} مسمی مذکور سے وصول کر چکی ہے اورآج کی تاریخ سے مطلقہ ہونے کی وجہ سے اس کا مسمی مذکور کے ساتھ بطور شوہر کوئی تعلق اور واسطہ نہیں رہا اور نہ ہی اس کا کسی قسم کی جائداد سے واسطہ اور تعلق رہا۔لہٰذہ طلاق نامہ لکھ دیا گیا ہے اور تاکہ سند رہے ۔اس دستاویز کی قبولیت اور تکمیل کے ثبوت میں فریقین نے اپنی انگھوٹے ثبت کردیئے ہیں۔
+
+${witnessLine(v,'گواہ شد')}
+العبد							العبد`;
+  }
+},
+{
+  id:'affidavit_tobacco', cat:'affidavit', lang:'en', icon:'📄',
+  title:'Tobacco Barn Upgrade Affidavit',
+  sub:'Pakistan Tobacco Board کے تحت تمباکو کے بھٹے کی اپ گریڈیشن کے حلف نامے کے لیے',
+  fields:[
+    {sec:'Deponent Information'},
+    {id:'name', label:'Name'},
+    {id:'father_name', label:"Father's Name"},
+    {id:'address', label:'Resident Address', full:true},
+    {id:'cnic', label:'CNIC'},
+    {sec:'Cheque Details'},
+    {id:'cheque_no', label:'Cheque No.'},
+    {id:'cheque_date', label:'Cheque Date', type:'date'},
+    {id:'amount', label:'Amount (Rs.)'},
+  ],
+  generate(v){
+    return `I, ${bE(v.name)} S/O ${bE(v.father_name)} resident of ${bE(v.address,16)} CNIC ${bE(v.cnic,13)} do
+
+Hereby solemnly affirm and declare on oath, that I shall upgrade my tobacco curing barn as per design evolved by Pakistan Tobacco Board from the amount of SOL find received by me vide Cheque No. ${bE(v.cheque_no)} dated ${bE(v.cheque_date,8)} amounting to Rs. ${bE(v.amount)}/- and further affirm by oath that shall abide all of the instructions of PTB to upgrade the barn for the purpose of to improve the quality of tobacco and save firewood.
+
+									Deponent
+
+							Signature/Thumb Impression
+
+							Name ${bE(v.name)}
+
+							Father Name ${bE(v.father_name)}
+
+							CNIC ${bE(v.cnic,13)}`;
+  }
+},
+{
+  id:'affidavit_skol', cat:'affidavit', lang:'ur', icon:'🏫',
+  title:'تعلیمی ادارہ حلف نامہ (بیان خلفی)',
+  sub:'ادارے سے خارج طالبعلم کی بحالی کے لیے سرپرست کا حلف نامہ',
+  fields:[
+    {sec:'سرپرست کی معلومات'},
+    {id:'guardian_name', label:'سرپرست کا نام'},
+    {id:'guardian_father', label:'ولدیت'},
+    {id:'guardian_address', label:'مکمل پتہ', full:true},
+    {sec:'طالبعلم کی معلومات'},
+    {id:'student_name', label:'طالبعلم کا نام'},
+    {id:'student_father', label:'ولدیت'},
+    {id:'student_address', label:'مکمل پتہ', full:true},
+    {id:'relation', label:'رشتہ', placeholder:'بیٹا / بیٹی'},
+    {sec:'تعلیمی ادارہ'},
+    {id:'institute_name', label:'ادارے کا نام'},
+    {id:'class', label:'جماعت/کلاس'},
+  ],
+  generate(v){
+    return `منکہ ${bU(v.guardian_name)} ولد ${bU(v.guardian_father)} ساکن ${bU(v.guardian_address,20)}
+
+بحالت ہوش و ہواس لکھتا ہے۔کہ وہ پاکستانی شہری ہے اور مردان کا مستقل رہائشی ہے۔یہ کہ مسمی ${bU(v.student_name)} ولد
+
+${bU(v.student_father)} ساکن ${bU(v.student_address,20)} میرا ${v.relation||'۔۔۔۔۔۔۔'} ہے۔
+
+یہ کہ وہ ${bU(v.institute_name,10)} کے کلاس ${bU(v.class,4)} میں زیرتعلیم ہے۔یہ کہ کچھ گھریلوں وجوہات کے بناء وہ ادارہ ھٰذہ سے کچھ دن غیر حاضر رہا۔جس کی وجہ نے ادارہ نے اس کو خارج کیا ہے۔یہ کہ اس کا تعلیمی کیرئیر خراب ہو رہا ہے۔خلفاً لکھ دیتا ہوں کہ وہ آئندہ ادارہ کے رولز ریگولیشن کا خیال رکھےگا اور کوئی بھی امر ایسا نہ کرے گا جس سے ادارہ کی ساکھ کو نقصان پہنچے۔یہ کہ اگر آئندہ اس نے ادارہ کی رولز کی خلاف ورزی کی اور ادارہ نے ان کو خارج کیا تو ہمیں کسی قسم کا عذر نہ ہوگا۔
+
+خلفاً لکھتا ہوں کہ مذکورہ بالا بیان بالکل درست لکھا اور کوئی غلط بیانی نہیں کی۔
+
+									العبد`;
+  }
+},
+{
+  id:'character_certificate', cat:'affidavit', lang:'ur', icon:'🪪',
+  title:'اقرار نامہ بابت تصدیق (کریکٹر سرٹیفکیٹ)',
+  sub:'کسی شخص کے نیک چلن اور پاکستانی شہری ہونے کی تصدیق کے حلف نامے کے لیے',
+  fields:[
+    {sec:'تصدیق شدہ شخص کی معلومات'},
+    {id:'person_name', label:'نام'},
+    {id:'person_father', label:'ولدیت'},
+    {id:'cnic', label:'شناختی کارڈ نمبر'},
+    {id:'address', label:'مکمل پتہ', full:true},
+    {id:'tehsil_district', label:'تحصیل و ضلع'},
+  ],
+  generate(v){
+    return `تصدیق کی جاتی ہیں کہ مسمی ${bU(v.person_name)} ولد ${bU(v.person_father)} شناختی کارڈ نمبر ${bU(v.cnic,13)} ساکن ${bU(v.address,16)} تحصیل و ضلع ${bU(v.tehsil_district,8)} کے رہائشی وپیدائشی باشندہ ہے، کسی بھی کالعدم تنظیم سے تعلق نہیں رکھتا /رکھتی، نیک چلن گھرانے سے تعلق رکھتا /رکھتی ہے اور عرصہ دراز سے یہاں پر رہائش پذیر ہے۔ اور میں عرصہ دراز سےاس کو ذاتی طور پر جانتا/جانتی ہوں اور میں اس بات کی تصدیق کرتا/کرتی ہوں کہ مسمی /مسماۃ بالا نیک چلن پاکستانی شہری ہے۔اورکوئی افغانی شہری نہیں ہے۔
+
+درج بالا بیان حقیقت پر مبنی ہے ، کوئی غلط بیانی نہیں کی گئی۔
+
+اگر مسمی /مسماۃ بالا کسی بھی جرم یا غیر قانونی کاروائی میں ملوث پایا/پائی گئی تو قانون کو کاروائی کرنے کا اختیار حاصل ہے۔
+
+	لہٰذا بیان حلفی سنداً تحریر ہے۔
+
+1۔گزیٹڈ افسر کا نام وپتہ /موبائل نمبر/CNIC نمبر/دستخط /مہر۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔
+
+2۔ گزیٹڈ افسر کا نام وپتہ /موبائل نمبر/CNIC نمبر/دستخط /مہر۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔
+
+ناظم علاقہ
+
+3۔علاقہ ناظم کا نام وپتہ /موبائل نمبر/CNIC نمبر/دستخط /مہر۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔۔`;
+  }
+},
+{
+  id:'death_certificate_male', cat:'affidavit', lang:'ur', icon:'🕊️',
+  title:'ڈیتھ سرٹیفکیٹ حلف نامہ (مرد)',
+  sub:'فوت شدہ مرد کا ڈیتھ سرٹیفکیٹ / اندراجِ وفات بنوانے کے لیے حلف نامہ',
+  fields:[
+    {sec:'درخواست گزار کی معلومات'},
+    {id:'app_name', label:'درخواست گزار کا نام'},
+    {id:'app_father', label:'ولدیت'},
+    {id:'app_cnic', label:'شناختی کارڈ نمبر'},
+    {id:'app_address', label:'مکمل پتہ', full:true},
+    {sec:'مرحوم کی معلومات'},
+    {id:'dec_name', label:'نام'},
+    {id:'dec_father', label:'ولدیت'},
+    {id:'dec_cnic', label:'شناختی کارڈ نمبر', opt:true},
+    {id:'dec_address', label:'مکمل پتہ', full:true},
+    {id:'relation', label:'درخواست گزار کا رشتہ', placeholder:'والد / بیٹا / شوہر / بھائی'},
+    {sec:'وفات کی تفصیل'},
+    {id:'death_date', label:'تاریخِ وفات', type:'date'},
+    {id:'death_place', label:'مقامِ وفات'},
+    {id:'death_cause', label:'وجہِ وفات', opt:true, placeholder:'طبعی / بیماری'},
+    {id:'burial_place', label:'جائے تدفین', opt:true},
+    {sec:'گواہان'},
+    {id:'witness1', label:'گواہ نمبر ۱', opt:true},
+    {id:'witness2', label:'گواہ نمبر ۲', opt:true},
+  ],
+  generate(v){
+    return `بیان حلفی برائے اندراجِ وفات / ڈیتھ سرٹیفکیٹ
+
+منکہ ${bU(v.app_name)} ولد ${bU(v.app_father)} شناختی کارڈ نمبر ${bU(v.app_cnic,13)} ساکن ${bU(v.app_address,16)} بحالت ہوش و حواس بلا جبر و اکراہ حلفاً بیان کرتا/کرتی ہوں کہ:
+
+یہ کہ مسمی ${bU(v.dec_name)} ولد ${bU(v.dec_father)} شناختی کارڈ نمبر ${bU(v.dec_cnic,13)} ساکن ${bU(v.dec_address,16)} میرا ${bU(v.relation,6)} تھا۔
+
+یہ کہ مرحوم بتاریخ ${bU(v.death_date,8)} بمقام ${bU(v.death_place,10)} بوجہ ${bU(v.death_cause,8)} وفات پا گیا ہے${v.burial_place ? ' اور بمقام '+v.burial_place+' سپردِ خاک کیا گیا' : ''}۔
+
+یہ کہ مرحوم کی وفات کا اندراج تاحال متعلقہ دفتر (یونین کونسل / نادرا) میں نہیں ہوا۔
+
+یہ کہ مجھے مرحوم کا ڈیتھ سرٹیفکیٹ (سرٹیفکیٹ وفات) درکار ہے، لہٰذا متعلقہ دفتر سے استدعا ہے کہ اندراجِ وفات کر کے سرٹیفکیٹ جاری فرمایا جائے۔
+
+یہ کہ درج بالا بیان حقیقت پر مبنی ہے، کوئی بات غلط یا خلافِ واقعہ نہیں لکھی گئی۔ اگر کوئی بات غلط ثابت ہوئی تو میں قانونی کارروائی کا ذمہ دار ہوں گا/گی۔
+
+لہٰذا بیان حلفی سنداً تحریر ہے۔
+
+${witnessLine(v,'گواہ')}
+\t\t\t\t\t\t\t\t\tالعبد (دستخط/انگوٹھا)
+\t\t\t\t\t\t\t\t\tنام: ${bU(v.app_name)}
+\t\t\t\t\t\t\t\t\tشناختی کارڈ نمبر: ${bU(v.app_cnic,13)}`;
+  }
+},
+{
+  id:'death_certificate_female', cat:'affidavit', lang:'ur', icon:'🤍',
+  title:'ڈیتھ سرٹیفکیٹ حلف نامہ (عورت)',
+  sub:'فوت شدہ خاتون کا ڈیتھ سرٹیفکیٹ / اندراجِ وفات بنوانے کے لیے حلف نامہ',
+  fields:[
+    {sec:'درخواست گزار کی معلومات'},
+    {id:'app_name', label:'درخواست گزار کا نام'},
+    {id:'app_father', label:'ولدیت'},
+    {id:'app_cnic', label:'شناختی کارڈ نمبر'},
+    {id:'app_address', label:'مکمل پتہ', full:true},
+    {sec:'مرحومہ کی معلومات'},
+    {id:'dec_name', label:'نام'},
+    {id:'dec_link', label:'دختر / زوجہ (مثلاً: دختر احمد یا زوجہ احمد)', full:true},
+    {id:'dec_cnic', label:'شناختی کارڈ نمبر', opt:true},
+    {id:'dec_address', label:'مکمل پتہ', full:true},
+    {id:'relation', label:'درخواست گزار کا رشتہ', placeholder:'والدہ / بیٹی / بیوی / بہن'},
+    {sec:'وفات کی تفصیل'},
+    {id:'death_date', label:'تاریخِ وفات', type:'date'},
+    {id:'death_place', label:'مقامِ وفات'},
+    {id:'death_cause', label:'وجہِ وفات', opt:true, placeholder:'طبعی / بیماری'},
+    {id:'burial_place', label:'جائے تدفین', opt:true},
+    {sec:'گواہان'},
+    {id:'witness1', label:'گواہ نمبر ۱', opt:true},
+    {id:'witness2', label:'گواہ نمبر ۲', opt:true},
+  ],
+  generate(v){
+    return `بیان حلفی برائے اندراجِ وفات / ڈیتھ سرٹیفکیٹ
+
+منکہ ${bU(v.app_name)} ولد ${bU(v.app_father)} شناختی کارڈ نمبر ${bU(v.app_cnic,13)} ساکن ${bU(v.app_address,16)} بحالت ہوش و حواس بلا جبر و اکراہ حلفاً بیان کرتا/کرتی ہوں کہ:
+
+یہ کہ مسماۃ ${bU(v.dec_name)} ${bU(v.dec_link,8)} شناختی کارڈ نمبر ${bU(v.dec_cnic,13)} ساکن ${bU(v.dec_address,16)} میری ${bU(v.relation,6)} تھی۔
+
+یہ کہ مرحومہ بتاریخ ${bU(v.death_date,8)} بمقام ${bU(v.death_place,10)} بوجہ ${bU(v.death_cause,8)} وفات پا گئی ہے${v.burial_place ? ' اور بمقام '+v.burial_place+' سپردِ خاک کی گئی' : ''}۔
+
+یہ کہ مرحومہ کی وفات کا اندراج تاحال متعلقہ دفتر (یونین کونسل / نادرا) میں نہیں ہوا۔
+
+یہ کہ مجھے مرحومہ کا ڈیتھ سرٹیفکیٹ (سرٹیفکیٹ وفات) درکار ہے، لہٰذا متعلقہ دفتر سے استدعا ہے کہ اندراجِ وفات کر کے سرٹیفکیٹ جاری فرمایا جائے۔
+
+یہ کہ درج بالا بیان حقیقت پر مبنی ہے، کوئی بات غلط یا خلافِ واقعہ نہیں لکھی گئی۔ اگر کوئی بات غلط ثابت ہوئی تو میں قانونی کارروائی کا ذمہ دار ہوں گا/گی۔
+
+لہٰذا بیان حلفی سنداً تحریر ہے۔
+
+${witnessLine(v,'گواہ')}
+\t\t\t\t\t\t\t\t\tالعبد (دستخط/انگوٹھا)
+\t\t\t\t\t\t\t\t\tنام: ${bU(v.app_name)}
+\t\t\t\t\t\t\t\t\tشناختی کارڈ نمبر: ${bU(v.app_cnic,13)}`;
+  }
+},
+{
+  id:'attorney_special', cat:'legal', lang:'ur', icon:'⚖️',
+  title:'مختار نامہ خاص (پاور آف اٹارنی)',
+  sub:'عدالتی مقدمہ کی پیروی کے لیے کسی کو مختار خاص مقرر کرنے کے لیے',
+  fields:[
+    {sec:'عدالت اور مقدمہ کی تفصیل'},
+    {id:'court_name', label:'عدالت کا نام'},
+    {id:'party_a', label:'مدعی'},
+    {id:'party_b', label:'مدعا علیہ (بنام)'},
+    {id:'case_desc', label:'دعویٰ / کیس نمبر'},
+    {sec:'مختار خاص'},
+    {id:'attorney_name', label:'مختار خاص کا نام (جسے اختیار دیا جا رہا ہے)', full:true},
+    {sec:'گواہان'},
+    {id:'witness1', label:'گواہ نمبر ۱'},
+    {id:'witness2', label:'گواہ نمبر ۲'},
+  ],
+  generate(v){
+    return `بعدالت ${bU(v.court_name,10)}
+
+${bU(v.party_a,10)} بنام ${bU(v.party_b,10)}
+
+دعویٰ ${bU(v.case_desc,10)}
+
+اقرار کر کے لکھ دیتا ہوں کہ مقدمہ بالا کی پیروی سے بوجہ کاروبار و دیگر مصروفیات بذاتِ خود معذور ہوں ۔ لہذا اپنی جانب سے ${bU(v.attorney_name,14)} کو مختیارِ خاص مقرر کر کے اختیار دیتا ہوں ۔
+
+مختیارِ خاص دعویٰ مذکورہ کی پیروی میری جانب سے کریں اور وکیل مقرر کریں ۔ بیانِ تحریر پر تصدیق میری جانب سے کریں اور اس کو داخل کریں ۔ کاغذات یا دیگر ثبوت تحریری طلب کرائیں یا پیش کریں، واپس کریں یا سوال و جواب کریں ۔ صلح نامہ، راضی نامہ، دست برداری یا اقبالِ دعویٰ دیں ۔ یا اقرار نامہ ثالثی داخل یا قبول کرے ۔ دعویٰ، جواب دعویٰ، جواب الجواب، بیانِ دعویٰ یا درخواست داخل کرے ۔
+
+درخواست منسوخی ڈگری / کارروائی یک طرفہ داخل کریں اور اس پر دستخط کریں ۔ بیانِ حلفی داخل کرے یا دیگر درخواست کسی مضمون کی پیش کرے یا کوئی مطالبہ متعلقہ مقدمہ داخل کرے یا واپس لے ۔ مقدمہ میں اپیل، نگرانی، نظرِ ثانی، اپیل در اپیل، اس عدالتِ ماتحت تا عدالتِ عالیہ و عظمیٰ آف پاکستان دائر و پیش کریں ۔ اجراء داخل کرے، رقم وصول و داخل کرے اور مقدمے کے سلسلے میں جو کچھ کارروائی ہو عمل میں لائیں ۔
+
+جملہ ساختہ و پرداختہ مختیارِ موصوف کا مثلِ کردہ ذاتِ خاص اپنے کے قبول و منظور ہے ۔ لہذا اختیار نامہ ہذا سنداً تحریر ہے ۔
+
+____________________العبد:
+
+گواہ1: ${bU(v.witness1,10)}			گواہ2: ${bU(v.witness2,10)}`;
+  }
+},
+];
+
+function witnessLine(v, label){
+  label = label || 'گواہ';
+  if(!v.witness1 && !v.witness2) return '';
+  return `${label} نمبر ۱: ${bU(v.witness1,10)}					${label} نمبر ۲: ${bU(v.witness2,10)}\n`;
+}
+
+/* ============================================================
+   APP STATE + STORAGE
+   ============================================================ */
+const STORAGE_KEY = 'deedwriter_saved_v1';
+let currentType = null;
+let currentValues = null;
+let currentGenerated = null;
+
+function getSaved(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch(e){ return []; }
+}
+function setSaved(arr){ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function showView(id){
+  ['view-home','view-form','view-result','view-saved'].forEach(v=>{
+    document.getElementById(v).classList.toggle('hidden', v!==id);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function goHome(){ showView('view-home'); renderHome(); }
+function goSaved(){ showView('view-saved'); renderSaved(); }
+
+/* ---------------- HOME RENDER ---------------- */
+function renderHome(){
+  const q = (document.getElementById('homeSearch').value||'').trim();
+  const container = document.getElementById('categoryContainer');
+  container.innerHTML = '';
+  CATEGORIES.forEach(cat=>{
+    let items = DEED_TYPES.filter(d=>d.cat===cat.id);
+    if(q){
+      items = items.filter(d => (d.title+d.sub).includes(q) || d.title.toLowerCase().includes(q.toLowerCase()));
+    }
+    if(items.length===0) return;
+    const sec = document.createElement('div');
+    sec.className='category';
+    sec.innerHTML = `<h2>${cat.label}</h2><div class="grid"></div>`;
+    const grid = sec.querySelector('.grid');
+    items.forEach(d=>{
+      const card = document.createElement('div');
+      card.className = 'card' + (d.soon?' disabled':'');
+      card.onclick = ()=> d.soon ? showToast('یہ فارمیٹ جلد شامل کیا جائے گا') : openForm(d.id);
+      card.innerHTML = `
+        ${d.soon?'<div class="badge-soon">جلد آرہا ہے</div>':''}
+        <div class="card-icon">${d.icon}</div>
+        <h3>${d.title}</h3>
+        <p>${d.sub}</p>`;
+      grid.appendChild(card);
+    });
+    container.appendChild(sec);
+  });
+  if(container.innerHTML===''){
+    container.innerHTML = `<div class="empty-state"><div class="seal"><span style="font-family:'Noto Nastaliq Urdu',serif;color:#fff;">؟</span></div><h3>کوئی نتیجہ نہیں ملا</h3><p>مختلف الفاظ سے تلاش کریں</p></div>`;
+  }
+}
+
+/* ---------------- FORM RENDER ---------------- */
+function openForm(typeId){
+  currentType = DEED_TYPES.find(d=>d.id===typeId);
+  currentValues = {};
+  document.getElementById('formIcon').textContent = currentType.icon;
+  document.getElementById('formTitle').textContent = currentType.title;
+  document.getElementById('formSub').textContent = currentType.sub;
+  const grid = document.getElementById('fieldGrid');
+  grid.innerHTML = '';
+  currentType.fields.forEach(f=>{
+    if(f.sec){
+      const t = document.createElement('div');
+      t.className='section-title';
+      t.textContent = f.sec;
+      grid.appendChild(t);
+      return;
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'field' + (f.full?' full':'');
+    const inputType = f.type==='date' ? 'date' : (f.type==='textarea' ? null : 'text');
+    wrap.innerHTML = `<label>${f.label} ${f.opt?'<span class="opt">(اختیاری)</span>':''}</label>` +
+      (f.type==='textarea'
+        ? `<textarea id="f_${f.id}" placeholder="${f.placeholder||''}"></textarea>`
+        : `<input type="${inputType}" id="f_${f.id}" placeholder="${f.placeholder||''}">`);
+    grid.appendChild(wrap);
+  });
+  // extra note field always present
+  const noteWrap = document.createElement('div');
+  noteWrap.className = 'field full';
+  noteWrap.innerHTML = `<label>اضافی نوٹ <span class="opt">(اگر کوئی اضافی بات لکھنی ہو تو یہاں لکھیں)</span></label>
+    <textarea id="f_extra_note" placeholder="یہاں کوئی بھی اضافی شرط، ہدایت یا نوٹ لکھ سکتے ہیں..."></textarea>`;
+  grid.appendChild(noteWrap);
+  showView('view-form');
+}
+
+function collectFormValues(){
+  const v = {};
+  currentType.fields.forEach(f=>{
+    if(f.sec) return;
+    const el = document.getElementById('f_'+f.id);
+    v[f.id] = el ? el.value : '';
+  });
+  v.extra_note = (document.getElementById('f_extra_note')||{}).value || '';
+  return v;
+}
+
+function backToForm(){
+  showView('view-form');
+}
+
+/* ---------------- GENERATE / RESULT ---------------- */
+function generateDeed(){
+  currentValues = collectFormValues();
+  currentGenerated = currentType.generate(currentValues)
+    .replace(/\r\n/g, '\n')
+    .replace(/\n[ \t]*/g, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+  const isEn = currentType.lang==='en';
+  document.getElementById('resultTitle').className = 'deed-title' + (isEn?' ltr':'');
+  document.getElementById('resultTitle').textContent = currentType.title;
+  const body = document.getElementById('resultBody');
+  body.className = 'deed-body' + (isEn?' ltr':'');
+  body.textContent = currentGenerated;
+  const noteWrap = document.getElementById('resultNoteWrap');
+  if(currentValues.extra_note && currentValues.extra_note.trim()){
+    noteWrap.classList.remove('hidden');
+    document.getElementById('noteLabel').textContent = isEn ? 'Additional Note: ' : 'اضافی نوٹ: ';
+    document.getElementById('resultNote').textContent = currentValues.extra_note.trim();
+  } else {
+    noteWrap.classList.add('hidden');
+  }
+  document.getElementById('resultMeta').textContent = 'ڈیڈ رائٹر کے ذریعے تیار کردہ  •  ' + new Date().toLocaleDateString('en-GB');
+  showView('view-result');
+}
+
+function fullDeedText(){
+  let t = currentGenerated;
+  if(currentValues.extra_note && currentValues.extra_note.trim()){
+    t += '\n\n' + (currentType.lang==='en'?'Additional Note: ':'اضافی نوٹ: ') + currentValues.extra_note.trim();
+  }
+  return t;
+}
+
+function copyDeed(){
+  copyTextSafely(fullDeedText(),'دستاویز کاپی ہو گئی');
+}
+function printDeed(){ window.print(); }
+
+/* ---------------- SAVE MODAL ---------------- */
+function openSaveModal(){
+  document.getElementById('saveNameInput').value = '';
+  document.getElementById('saveModal').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('saveNameInput').focus(), 50);
+}
+function closeSaveModal(){ document.getElementById('saveModal').classList.add('hidden'); }
+
+function confirmSave(){
+  const name = document.getElementById('saveNameInput').value.trim();
+  if(!name){ showToast('براہ مہربانی نام درج کریں'); return; }
+  const saved = getSaved();
+  saved.unshift({
+    id: 'd_'+Date.now(),
+    name,
+    typeId: currentType.id,
+    typeTitle: currentType.title,
+    icon: currentType.icon,
+    lang: currentType.lang,
+    date: new Date().toISOString(),
+    values: currentValues,
+    text: fullDeedText(),
+  });
+  setSaved(saved);
+  closeSaveModal();
+  showToast('✅ دستاویز محفوظ ہو گئی');
+  goSaved();
+}
+
+/* ---------------- SAVED LIST ---------------- */
+function renderSaved(){
+  const q = (document.getElementById('savedSearch').value||'').trim().toLowerCase();
+  let saved = getSaved();
+  if(q){
+    saved = saved.filter(s =>
+      s.name.toLowerCase().includes(q) ||
+      s.typeTitle.toLowerCase().includes(q) ||
+      new Date(s.date).toLocaleDateString('en-GB').includes(q)
+    );
+  }
+  const container = document.getElementById('savedContainer');
+  if(saved.length===0){
+    container.innerHTML = `<div class="empty-state">
+      <div class="seal"><span style="font-family:'Noto Nastaliq Urdu',serif;color:#fff;">📁</span></div>
+      <h3>ابھی کوئی دستاویز محفوظ نہیں</h3>
+      <p>اسٹامپ منتخب کر کے فارم مکمل کریں اور یہاں محفوظ کریں</p>
+    </div>`;
+    return;
+  }
+  container.innerHTML = '';
+  saved.forEach(s=>{
+    const row = document.createElement('div');
+    row.className = 'saved-item';
+    row.innerHTML = `
+      <div class="info">
+        <div class="dot">${s.icon||'📄'}</div>
+        <div>
+          <h4>${s.name}</h4>
+          <p>${s.typeTitle} • ${new Date(s.date).toLocaleDateString('en-GB')}</p>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="btn small" onclick="viewSaved('${s.id}')">👁️ دیکھیں</button>
+        <button class="btn small" onclick="copySavedDetails('${s.id}')">📋 تفصیلات کاپی</button>
+        <button class="btn small" onclick="editSaved('${s.id}')">✏️ ترمیم</button>
+        <button class="btn small danger" onclick="deleteSaved('${s.id}')">🗑️ حذف</button>
+      </div>`;
+    container.appendChild(row);
+  });
+}
+
+function detailsTextFromValues(type, values){
+  if(!type || !values) return '';
+  const lines=[];
+  type.fields.forEach(f=>{
+    if(f.sec) return;
+    const value=(values[f.id] ?? '').toString().trim();
+    if(!value) return;
+    lines.push(`${f.label}: ${value}`);
+  });
+  const note=(values.extra_note || '').toString().trim();
+  if(note) lines.push(`${type.lang==='en' ? 'Additional Note' : 'اضافی نوٹ'}: ${note}`);
+  return lines.join('\n');
+}
+
+async function copyTextSafely(text, successMessage){
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); }
+    else {
+      const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    showToast(successMessage);
+  }catch(e){ showToast('کاپی نہیں ہو سکی، دوبارہ کوشش کریں'); }
+}
+
+function copyFormDetails(){
+  if(!currentType) return;
+  const text=detailsTextFromValues(currentType, collectFormValues());
+  if(!text){ showToast('کاپی کرنے کے لیے کوئی تفصیل موجود نہیں'); return; }
+  copyTextSafely(text,'📋 فارم کی تفصیلات کاپی ہو گئیں');
+}
+
+function copySavedDetails(id){
+  const s=getSaved().find(x=>x.id===id);
+  if(!s) return;
+  const type=DEED_TYPES.find(d=>d.id===s.typeId);
+  const text=detailsTextFromValues(type,s.values);
+  if(!text){ showToast('کاپی کرنے کے لیے کوئی تفصیل موجود نہیں'); return; }
+  copyTextSafely(text,'📋 تفصیلات کاپی ہو گئیں');
+}
+
+function viewSaved(id){
+  const s = getSaved().find(x=>x.id===id);
+  if(!s) return;
+  document.getElementById('viewModalTitle').textContent = s.name;
+  const body = document.getElementById('viewModalBody');
+  body.style.direction = s.lang==='en' ? 'ltr' : 'rtl';
+  body.style.textAlign = s.lang==='en' ? 'left' : 'right';
+  body.textContent = s.text;
+  window._viewingText = s.text;
+  document.getElementById('viewModal').classList.remove('hidden');
+}
+function closeViewModal(){ document.getElementById('viewModal').classList.add('hidden'); }
+function copyViewText(){ copyTextSafely(window._viewingText||'','کاپی ہو گئی'); }
+
+function editSaved(id){
+  const s = getSaved().find(x=>x.id===id);
+  if(!s) return;
+  const type = DEED_TYPES.find(d=>d.id===s.typeId);
+  if(!type){ showToast('یہ قسم اب دستیاب نہیں'); return; }
+  openForm(type.id);
+  type.fields.forEach(f=>{
+    if(f.sec) return;
+    const el = document.getElementById('f_'+f.id);
+    if(el && s.values && s.values[f.id]!==undefined) el.value = s.values[f.id];
+  });
+  const noteEl = document.getElementById('f_extra_note');
+  if(noteEl && s.values) noteEl.value = s.values.extra_note || '';
+  showToast('فارم میں پرانی معلومات لوڈ ہو گئیں');
+}
+
+function deleteSaved(id){
+  if(!confirm('کیا آپ واقعی اس دستاویز کو حذف کرنا چاہتے ہیں؟')) return;
+  setSaved(getSaved().filter(x=>x.id!==id));
+  renderSaved();
+  showToast('دستاویز حذف کر دی گئی');
+}
+
+/* ---------------- INIT ---------------- */
+renderHome();
+</script>
+</body>
+</html>
